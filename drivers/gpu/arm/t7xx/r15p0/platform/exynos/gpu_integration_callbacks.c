@@ -152,10 +152,9 @@ void gpu_destroy_context(void *ctx)
 	if (kctx->ctx_need_qos)
 	{
 #ifdef CONFIG_SCHED_HMP
-		int i, policy_count;
 		const struct kbase_pm_policy *const *policy_list;
-		struct exynos_context *platform;
-		platform = (struct exynos_context *) kbdev->platform_context;
+		int i, policy_count;
+		struct exynos_context *platform = (struct exynos_context *) kbdev->platform_context;
 #endif
 #ifdef CONFIG_MALI_DVFS
 		gpu_dvfs_boost_lock(GPU_DVFS_BOOST_UNSET);
@@ -265,9 +264,8 @@ int gpu_vendor_dispatch(struct kbase_context *kctx, void * const args, u32 args_
 #ifdef CONFIG_SCHED_HMP
 			int i, policy_count;
 			const struct kbase_pm_policy *const *policy_list;
-			struct exynos_context *platform;
-			platform = (struct exynos_context *) kbdev->platform_context;
 #endif
+			struct exynos_context *platform = (struct exynos_context *) kbdev->platform_context;
 			if (!kctx->ctx_need_qos) {
 				kctx->ctx_need_qos = true;
 #ifdef CONFIG_SCHED_HMP
@@ -305,9 +303,8 @@ int gpu_vendor_dispatch(struct kbase_context *kctx, void * const args, u32 args_
 #ifdef CONFIG_SCHED_HMP
 			int i, policy_count;
 			const struct kbase_pm_policy *const *policy_list;
-			struct exynos_context *platform;
-			platform = (struct exynos_context *) kbdev->platform_context;
 #endif /* CONFIG_SCHED_HMP */
+			struct exynos_context *platform = (struct exynos_context *) kbdev->platform_context;
 			if (kctx->ctx_need_qos) {
 				kctx->ctx_need_qos = false;
 #ifdef CONFIG_SCHED_HMP
