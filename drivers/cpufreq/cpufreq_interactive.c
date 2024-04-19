@@ -636,7 +636,9 @@ static void enter_mode(struct cpufreq_interactive_tunables * tunables)
 		cluster0_min_freq = tunables->multi_cluster0_min_freq;
 	if(!hmp_boost) {
 		pr_debug("%s mp boost on", __func__);
+#ifdef CONFIG_SCHED_HMP
 		(void)set_hmp_boost(1);
+#endif
 		hmp_boost = true;
 	}
 
@@ -650,7 +652,9 @@ static void exit_mode(struct cpufreq_interactive_tunables * tunables)
 
 	if(hmp_boost) {
 		pr_debug("%s mp boost off", __func__);
+#ifdef CONFIG_SCHED_HMP
 		(void)set_hmp_boost(0);
+#endif
 		hmp_boost = false;
 	}
 

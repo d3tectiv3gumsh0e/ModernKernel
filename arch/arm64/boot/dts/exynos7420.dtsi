@@ -83,6 +83,23 @@
 		mfc0 = &mfc_0;
 	};
 
+	firmware: firmware {
+		android {
+			compatible = "android,firmware";
+			fstab {
+				compatible = "android,fstab";
+				system {
+					compatible = "android,system";
+					dev = "/dev/block/platform/15570000.ufs/by-name/SYSTEM";
+					type = "ext4";
+					mnt_flags = "ro,errors=panic,noload";
+					fsmgr_flags = "wait";
+					status = "ok";
+				};
+			};
+		};
+	};
+
 	coresight {
 		compatible = "exynos,coresight";
 		reg = <0x16000000 0xc00000>;

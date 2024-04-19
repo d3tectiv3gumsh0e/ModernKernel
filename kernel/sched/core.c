@@ -107,6 +107,8 @@
 #define CREATE_TRACE_POINTS
 #include <trace/events/sched.h>
 
+#define HEAVY_TASK_LOAD_THRESHOLD 1000
+
 void start_bandwidth_timer(struct hrtimer *period_timer, ktime_t period)
 {
 	unsigned long delta;
