@@ -321,6 +321,19 @@ static int power_supply_match_device_by_name(struct device *dev, const void *dat
 	const char *name = data;
 	struct power_supply *psy = dev_get_drvdata(dev);
 
+	if (psy->name == NULL) {
+		if (name == NULL) {
+			pr_debug("power_supply_core: Name of power supply and comparison name are both null: %s\n", __func__);
+		} else {
+			pr_debug("power_supply_core: Name of power supply is null when comparing against '%s': %s\n", name, __func__);
+		}
+		return 0;
+	}
+	if (name == NULL) {
+		pr_debug("power_supply_core: Name to compare against power supply '%s' is null: %s\n", psy->name, __func__);
+		return 0;
+	}
+
 	return strcmp(psy->name, name) == 0;
 }
 

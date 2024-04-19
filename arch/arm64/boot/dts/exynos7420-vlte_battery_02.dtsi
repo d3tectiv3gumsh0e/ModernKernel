@@ -86,7 +86,7 @@
 		battery,vendor = "SDI SDI";
 		battery,charger_name = "max77833-charger";
 		battery,fuelgauge_name = "max77833-fuelgauge";
-		battery,wirelss_charger_name = "p9220-charger";
+		battery,wireless_charger_name = "p9220-charger";
 		battery,technology = <2>; /* POWER_SUPPLY_TECHNOLOGY_LION */
 
 		battery,chip_vendor = "LSI";

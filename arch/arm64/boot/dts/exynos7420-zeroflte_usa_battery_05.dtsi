@@ -83,7 +83,7 @@
 		battery,vendor = "SDI SDI";
 		battery,charger_name = "max77843-charger";
 		battery,fuelgauge_name = "max77843-fuelgauge";
-		battery,wirelss_charger_name = "bq51221-charger";
+		battery,wireless_charger_name = "bq51221-charger";
 		battery,technology = <2>; /* POWER_SUPPLY_TECHNOLOGY_LION */
 		/* .temp_cohot = -1000; */
 		/* .temp_cocold = -4325; */

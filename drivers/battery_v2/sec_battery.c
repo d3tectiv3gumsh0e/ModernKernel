@@ -4396,6 +4396,7 @@ ssize_t sec_bat_show_attrs(struct device *dev,
 			value.intval);
 	}
 		break;
+/*
 	case FG_ASOC:
 		value.intval = -1;
 		{
@@ -4419,6 +4420,17 @@ ssize_t sec_bat_show_attrs(struct device *dev,
 		i += scnprintf(buf + i, PAGE_SIZE - i, "%d\n",
 			       value.intval);
 		break;
+*/
+	case FG_ASOC:
+#if defined(CONFIG_INBATTERY)
+                psy_do_property(battery->pdata->fuelgauge_name, get,
+                                POWER_SUPPLY_PROP_ENERGY_FULL, value);
+#else
+                value.intval = -1;
+#endif
+                i += scnprintf(buf + i, PAGE_SIZE - i, "%d\n",
+                               value.intval);
+                break;
 	case AUTH:
 		break;
 	case CHG_CURRENT_ADC:
@@ -6488,11 +6500,14 @@ static int sec_bat_get_property(struct power_supply *psy,
 
 		if (((battery->status == POWER_SUPPLY_STATUS_CHARGING) ||
 			(battery->status == POWER_SUPPLY_STATUS_FULL && battery->capacity != 100)) &&
-			battery->complete_timetofull &&
-			!battery->swelling_mode)
-			val->intval = battery->timetofull;
-		else
+			battery->complete_timetofull) {
+#if defined(CONFIG_BATTERY_SWELLING)
+			if (!battery->swelling_mode)
+#endif
+				val->intval = battery->timetofull;
+		} else {
 			val->intval = -1;
+		}
 		break;
 #endif
 #if defined(CONFIG_BATTERY_SWELLING)

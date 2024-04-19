@@ -22,6 +22,6 @@
 	};
 
 	battery {
-		battery,wirelss_charger_name = "p9220-charger";
+		battery,wireless_charger_name = "p9220-charger";
 	};
 };

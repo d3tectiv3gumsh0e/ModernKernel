@@ -858,6 +858,8 @@ struct sec_charger_platform_data {
 	/* wirelss charger */
 	char *wireless_charger_name;
 	int wireless_cc_cv;
+	u32 wpc_charging_limit_current;
+	u32 sleep_mode_limit_current;
 
 	int vbus_ctrl_gpio;
 	int chg_gpio_en;
