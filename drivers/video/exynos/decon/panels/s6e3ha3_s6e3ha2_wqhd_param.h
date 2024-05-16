@@ -642,10 +642,6 @@ static const unsigned char SEQ_PARTIAL_MODE_ON[] = {
 	0x12
 };
 
-static const unsigned char SEQ_NORMAL_MODE_ON[] = {
-	0x13
-};
-
 static const unsigned char SEQ_PARTIAL_AREA_SETTING[] = {
 	0x30,
 	0x07, 0x7E, 0x07, 0x7F
@@ -1160,7 +1156,10 @@ static const unsigned char SEQ_ALPM2NIT_MODE_ON[] = {
 static const unsigned char SEQ_NORMAL_MODE_ON[] = {
 	0x53, 0x00
 };
-
+#else
+static const unsigned char SEQ_NORMAL_MODE_ON[] = {
+	0x13
+};
 #endif
 
 enum {
