@@ -457,8 +457,8 @@ int __init exynos_cpufreq_cluster1_init(struct exynos_dvfs_info *info)
 	info->max_support_idx = max_support_idx_CA57;
 	info->min_support_idx = min_support_idx_CA57;
 
-	info->boot_cpu_min_qos = exynos7420_freq_table_CA57[min_support_idx_CA57].frequency;
-	info->boot_cpu_max_qos = exynos7420_freq_table_CA57[max_support_idx_CA57].frequency;
+	info->boot_cpu_min_qos = exynos7420_freq_table_CA57[L8].frequency;
+	info->boot_cpu_max_qos = exynos7420_freq_table_CA57[L8].frequency;
 #ifdef CONFIG_SEC_PM
 	/* booting max frequency is 1.5GHz when JIG cable is attached */
 	info->jig_boot_cpu_max_qos = exynos7420_freq_table_CA57[L10].frequency;
@@ -473,11 +473,11 @@ int __init exynos_cpufreq_cluster1_init(struct exynos_dvfs_info *info)
 #endif
 	info->cpu_clk = mout_atlas_pll;
 
-	/* reboot limit frequency is 800MHz */
-	info->reboot_limit_freq = exynos7420_freq_table_CA57[L17].frequency;
+	/* reboot limit frequency is 1.5GHz */
+	info->reboot_limit_freq = exynos7420_freq_table_CA57[L10].frequency;
 
 	info->volt_table = exynos7420_volt_table_CA57;
-	info->abb_table = NULL; //exynos7420_abb_table_CA57;
+	info->abb_table = exynos7420_abb_table_CA57;
 	info->freq_table = exynos7420_freq_table_CA57;
 	info->set_freq = exynos7420_set_frequency_CA57;
 	info->need_apll_change = exynos7420_pms_change_CA57;

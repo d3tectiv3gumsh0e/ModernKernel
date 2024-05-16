@@ -2822,11 +2822,11 @@
 		cal_type = <1>;	/* 1: ONE_POINT_TRIMMING, 2: TWO_POINT_TRIMMING */
 		efuse_value = <75>;
 		trigger_level_count = <8>;
-		throttle_count = <5>;
+		throttle_count = <7>;
 		throttle_active_count = <1>;
 		throttle_passive_count = <4>;
-		hotplug_out_threshold = <90>;
-		hotplug_in_threshold = <85>;
+		hotplug_out_threshold = <110>;
+		hotplug_in_threshold = <105>;
 
 		trigger_level_table {
 			trigger_level_0 {
@@ -2868,28 +2868,38 @@
 		throttle_table {
 			throttle_tab_0 {
 				temp = <75>;
-				freq_max_cluster1 = <1704000>;
-				freq_max_cluster0 = <1500000>;
+				freq_max_cluster1 = <1300000>;
+				freq_max_cluster0 = <1296000>;
 			};
 			throttle_tab_1 {
 				temp = <80>;
-				freq_max_cluster1 = <1300000>;
-				freq_max_cluster0 = <1400000>;
+				freq_max_cluster1 = <1100000>;
+				freq_max_cluster0 = <1100000>;
 			};
 			throttle_tab_2 {
 				temp = <85>;
-				freq_max_cluster1 = <800000>;
-				freq_max_cluster0 = <1200000>;
+				freq_max_cluster1 = <900000>;
+				freq_max_cluster0 = <900000>;
 			};
 			throttle_tab_3 {
 				temp = <90>;
-				freq_max_cluster1 = <800000>;
-				freq_max_cluster0 = <1000000>;
+				freq_max_cluster1 = <600000>;
+				freq_max_cluster0 = <600000>;
 			};
 			throttle_tab_4 {
 				temp = <95>;
-				freq_max_cluster1 = <800000>;
+				freq_max_cluster1 = <400000>;
 				freq_max_cluster0 = <400000>;
+			};
+			throttle_tab_5 {
+				temp = <100>;
+				freq_max_cluster1 = <300000>;
+				freq_max_cluster0 = <300000>;
+			};
+			throttle_tab_6 {
+				temp = <105>;
+				freq_max_cluster1 = <200000>;
+				freq_max_cluster0 = <200000>;
 			};
 		};
 	};

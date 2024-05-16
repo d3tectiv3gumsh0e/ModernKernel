@@ -369,8 +369,8 @@ int __init exynos_cpufreq_cluster0_init(struct exynos_dvfs_info *info)
 	info->max_support_idx = max_support_idx_CA53;
 	info->min_support_idx = min_support_idx_CA53;
 	info->boost_freq = exynos7420_freq_table_CA53[L10].frequency;
-	info->boot_cpu_min_qos = exynos7420_freq_table_CA53[min_support_idx_CA53].frequency;
-	info->boot_cpu_max_qos = exynos7420_freq_table_CA53[max_support_idx_CA53].frequency;
+	info->boot_cpu_min_qos = exynos7420_freq_table_CA53[L3].frequency;
+	info->boot_cpu_max_qos = exynos7420_freq_table_CA53[L3].frequency;
 #if defined(CONFIG_PMU_COREMEM_RATIO)
 	info->region_bus_table = exynos7420_region_bus_table_CA53;
 #else
@@ -378,8 +378,11 @@ int __init exynos_cpufreq_cluster0_init(struct exynos_dvfs_info *info)
 #endif
 	info->cpu_clk = mout_apollo_pll;
 
+	/* reboot limit frequency is 1.5GHz */
+	info->reboot_limit_freq = exynos7420_freq_table_CA53[L5].frequency;
+
 	info->volt_table = exynos7420_volt_table_CA53;
-	info->abb_table = NULL; //exynos7420_abb_table_CA53;
+	info->abb_table = exynos7420_abb_table_CA53;
 	info->freq_table = exynos7420_freq_table_CA53;
 	info->set_freq = exynos7420_set_frequency_CA53;
 	info->need_apll_change = exynos7420_pms_change_CA53;
