@@ -238,7 +238,9 @@
 					  539 1229
 				>;
 				idle-cost-data = <
-					10 0 0
+					0
+					0
+					0
 				>;
 			};
 			CPU_COST_1: core-cost1 {
@@ -269,15 +271,12 @@
 					  1024 3592
 				>;
 				idle-cost-data = <
-					15 0 0
+					0
+					0
+					0
 				>;
 			};
 
-			/*
-			 * Cluster costs based on values taken from
-			 * http://www.anandtech.com/show/9330/exynos-7420-deep-dive/5
-			 * (P-states got normalized to 1024)
-			 */
 			CLUSTER_COST_0: cluster-cost0 {
 				busy-cost-data = <
 					0	0
