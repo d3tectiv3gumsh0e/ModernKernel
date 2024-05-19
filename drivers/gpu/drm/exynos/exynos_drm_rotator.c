@@ -693,7 +693,7 @@ static int rotator_probe(struct platform_device *pdev)
 		goto err_ippdrv_register;
 	}
 
-	DRM_DEBUG_KMS("%s:ippdrv[0x%x]\n", __func__, (int)ippdrv);
+	DRM_DEBUG_KMS("%s:ippdrv[0x%lx]\n", __func__, (uintptr_t)ippdrv);
 
 	platform_set_drvdata(pdev, rot);
 

@@ -296,8 +296,7 @@ static struct exynos_drm_ippdrv *ipp_find_drv_by_handle(u32 prop_id)
 	 * e.g PAUSE state, queue buf, command contro.
 	 */
 	list_for_each_entry(ippdrv, &exynos_drm_ippdrv_list, drv_list) {
-		DRM_DEBUG_KMS("%s:count[%d]ippdrv[0x%x]\n", __func__,
-			count++, (int)ippdrv);
+		DRM_DEBUG_KMS("%s:count[%d]ippdrv[0x%lx]\n", __func__, count++, (uintptr_t)ippdrv);
 
 		if (!list_empty(&ippdrv->cmd_list)) {
 			list_for_each_entry(c_node, &ippdrv->cmd_list, list)
@@ -401,8 +400,7 @@ static int ipp_find_and_set_property(struct drm_exynos_ipp_property *property)
 	list_for_each_entry(c_node, &ippdrv->cmd_list, list) {
 		if ((c_node->property.prop_id == prop_id) &&
 		    (c_node->state == IPP_STATE_STOP)) {
-			DRM_DEBUG_KMS("%s:found cmd[%d]ippdrv[0x%x]\n",
-				__func__, property->cmd, (int)ippdrv);
+			DRM_DEBUG_KMS("%s:found cmd[%d]ippdrv[0x%lx]\n", __func__, property->cmd, (uintptr_t)ippdrv);
 
 			c_node->property = *property;
 			return 0;
@@ -512,8 +510,7 @@ int exynos_drm_ipp_set_property(struct drm_device *drm_dev, void *data,
 		goto err_clear;
 	}
 
-	DRM_DEBUG_KMS("%s:created prop_id[%d]cmd[%d]ippdrv[0x%x]\n",
-		__func__, property->prop_id, property->cmd, (int)ippdrv);
+	DRM_DEBUG_KMS("%s:created prop_id[%d]cmd[%d]ippdrv[0x%lx]\n", __func__, property->prop_id, property->cmd, (uintptr_t)ippdrv);
 
 	/* stored property information and ippdrv in private data */
 	c_node->priv = priv;
@@ -609,8 +606,7 @@ static int ipp_check_mem_list(struct drm_exynos_ipp_cmd_node *c_node)
 
 		/* find memory node entry */
 		list_for_each_entry(m_node, head, list) {
-			DRM_DEBUG_KMS("%s:%s,count[%d]m_node[0x%x]\n", __func__,
-				i ? "dst" : "src", count[i], (int)m_node);
+			DRM_DEBUG_KMS("%s:%s count[%d]m_node[0x%lx]\n", __func__, i ? "dst" : "src", count[i], (uintptr_t)m_node);
 			count[i]++;
 		}
 	}
@@ -651,8 +647,7 @@ static struct drm_exynos_ipp_mem_node
 
 	/* find memory node from memory list */
 	list_for_each_entry(m_node, head, list) {
-		DRM_DEBUG_KMS("%s:count[%d]m_node[0x%x]\n",
-			__func__, count++, (int)m_node);
+		DRM_DEBUG_KMS("%s:count[%d]m_node[0x%lx]\n", __func__, count++, (uintptr_t)m_node);
 
 		/* compare buffer id */
 		if (m_node->buf_id == qbuf->buf_id)
@@ -669,7 +664,7 @@ static int ipp_set_mem_node(struct exynos_drm_ippdrv *ippdrv,
 	struct exynos_drm_ipp_ops *ops = NULL;
 	int ret = 0;
 
-	DRM_DEBUG_KMS("%s:node[0x%x]\n", __func__, (int)m_node);
+	DRM_DEBUG_KMS("%s:node[0x%lx]\n", __func__, (uintptr_t)m_node);
 
 	if (!m_node) {
 		DRM_ERROR("invalid queue node.\n");
@@ -732,8 +727,7 @@ static struct drm_exynos_ipp_mem_node
 	m_node->prop_id = qbuf->prop_id;
 	m_node->buf_id = qbuf->buf_id;
 
-	DRM_DEBUG_KMS("%s:m_node[0x%x]ops_id[%d]\n", __func__,
-		(int)m_node, qbuf->ops_id);
+	DRM_DEBUG_KMS("%s:m_node[0x%lx] ops_id[%d]\n", __func__, (uintptr_t)m_node, qbuf->ops_id);
 	DRM_DEBUG_KMS("%s:prop_id[%d]buf_id[%d]\n", __func__,
 		qbuf->prop_id, m_node->buf_id);
 
@@ -752,9 +746,7 @@ static struct drm_exynos_ipp_mem_node
 
 			buf_info.handles[i] = qbuf->handle[i];
 			buf_info.base[i] = *(dma_addr_t *) addr;
-			DRM_DEBUG_KMS("%s:i[%d]base[0x%x]hd[0x%x]\n",
-				__func__, i, buf_info.base[i],
-				(int)buf_info.handles[i]);
+			DRM_DEBUG_KMS("%s:i[%d]base[0x%lx]hd[0x%x]\n", __func__, i, (uintptr_t)buf_info.base[i], (unsigned int)buf_info.handles[i]);
 		}
 	}
 
@@ -778,7 +770,7 @@ static int ipp_put_mem_node(struct drm_device *drm_dev,
 {
 	int i;
 
-	DRM_DEBUG_KMS("%s:node[0x%x]\n", __func__, (int)m_node);
+	DRM_DEBUG_KMS("%s:node[0x%lx]\n", __func__, (uintptr_t)m_node);
 
 	if (!m_node) {
 		DRM_ERROR("invalid dequeue node.\n");
@@ -865,8 +857,7 @@ static void ipp_put_event(struct drm_exynos_ipp_cmd_node *c_node,
 	}
 
 	list_for_each_entry_safe(e, te, &c_node->event_list, base.link) {
-		DRM_DEBUG_KMS("%s:count[%d]e[0x%x]\n",
-			__func__, count++, (int)e);
+		DRM_DEBUG_KMS("%s:count[%d]e[0x%lx]\n", __func__, count++, (uintptr_t)e);
 
 		/*
 		 * quf == NULL condition means all event deletion.
@@ -1343,8 +1334,7 @@ static int ipp_start_property(struct exynos_drm_ippdrv *ippdrv,
 				return ret;
 			}
 
-			DRM_DEBUG_KMS("%s:m_node[0x%x]\n",
-				__func__, (int)m_node);
+			DRM_DEBUG_KMS("%s:m_node[0x%lx]\n", __func__, (uintptr_t)m_node);
 
 			ret = ipp_set_mem_node(ippdrv, c_node, m_node);
 			if (ret) {
@@ -1772,8 +1762,7 @@ static int ipp_subdrv_probe(struct drm_device *drm_dev, struct device *dev)
 			goto err_idr;
 		}
 
-		DRM_DEBUG_KMS("%s:count[%d]ippdrv[0x%x]ipp_id[%d]\n", __func__,
-			count++, (int)ippdrv, ippdrv->ipp_id);
+		DRM_DEBUG_KMS("%s:count[%d]ippdrv[0x%lx]ipp_id[%d]\n", __func__, count++, (uintptr_t)ippdrv, ippdrv->ipp_id);
 
 		if (ippdrv->ipp_id == 0) {
 			DRM_ERROR("failed to get ipp_id[%d]\n",
@@ -1846,7 +1835,7 @@ static int ipp_subdrv_open(struct drm_device *drm_dev, struct device *dev,
 
 	INIT_LIST_HEAD(&priv->event_list);
 
-	DRM_DEBUG_KMS("%s:done priv[0x%x]\n", __func__, (int)priv);
+	DRM_DEBUG_KMS("%s:done priv[0x%lx]\n", __func__, (uintptr_t)priv);
 
 	return 0;
 }
@@ -1860,7 +1849,7 @@ static void ipp_subdrv_close(struct drm_device *drm_dev, struct device *dev,
 	struct drm_exynos_ipp_cmd_node *c_node, *tc_node;
 	int count = 0;
 
-	DRM_DEBUG_KMS("%s:for priv[0x%x]\n", __func__, (int)priv);
+	DRM_DEBUG_KMS("%s:for priv[0x%lx]\n", __func__, (uintptr_t)priv);
 
 	if (list_empty(&exynos_drm_ippdrv_list)) {
 		DRM_DEBUG_KMS("%s:ippdrv_list is empty.\n", __func__);
@@ -1873,8 +1862,7 @@ static void ipp_subdrv_close(struct drm_device *drm_dev, struct device *dev,
 
 		list_for_each_entry_safe(c_node, tc_node,
 			&ippdrv->cmd_list, list) {
-			DRM_DEBUG_KMS("%s:count[%d]ippdrv[0x%x]\n",
-				__func__, count++, (int)ippdrv);
+			DRM_DEBUG_KMS("%s:count[%d]ippdrv[0x%lx]\n", __func__, count++, (uintptr_t)ippdrv);
 
 			if (c_node->priv == priv) {
 				/*
